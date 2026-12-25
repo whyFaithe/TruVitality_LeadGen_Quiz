@@ -16,14 +16,14 @@ const QuizQuestion = ({ questionNum, numOfQuestions, question, options, onSelect
 
   return (
     <div className="quiz-content">
-      <h2 className="quiz-title">{question}</h2>
+      <h2 className="quiz-title" id={`question-${questionNum}`} tabIndex={-1}>{question}</h2>
        {questionNum === 1 && (
           <p className="quiz-disclaimer">
             Find your perfect ashwagandha product with this 5-question quiz!
           </p>
         )}
         
-      <div className="quiz-options">
+      <div className="quiz-options" role="radiogroup" aria-labelledby={`question-${questionNum}`}>
         {options.map((option, index) => (
           <motion.label
               whileHover={{ scale: 1.02 }}
@@ -39,7 +39,7 @@ const QuizQuestion = ({ questionNum, numOfQuestions, question, options, onSelect
               onChange={() => handleOptionClick(option)}
             />
             <div className="option-content">
-              <p className="icon">{option.icon}</p>
+              <p className="icon" aria-hidden="true">{option.icon}</p>
               <p className="label">{option.label}</p>
             </div>
           </motion.label>
@@ -51,10 +51,11 @@ const QuizQuestion = ({ questionNum, numOfQuestions, question, options, onSelect
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className={`quiz-continue-btn ${localSelectedOption && "active"}`} 
+            disabled={!localSelectedOption}
             onClick={handleContinue}
           >
             
-            {localSelectedOption !== null && questionNum !== numOfQuestions? 
+            {questionNum !== numOfQuestions? 
                 "Continue"
                 : "Get My Results!"
             }

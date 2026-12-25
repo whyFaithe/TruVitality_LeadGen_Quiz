@@ -12,7 +12,7 @@ import imageE from '../images/Ashwa_goli_gummy.webp';
 import imageF from '../images/ashwa_chocolate_drink.jpg';
 
 const LoadingIndicator = () => (
-  <div className="loading-container">
+  <div className="loading-container" role="status">
     <div className="loading-spinner"></div>
     <p>Finding your perfect match...</p>
   </div>
@@ -27,6 +27,10 @@ const Quiz = () => {
   const [isLoading, setIsLoading] = useState(false);
   const quizTrackRef = useRef(null);
   const panelRefs = useRef([]);
+  const resultPanel = useRef(null);
+  useEffect(() => {
+    if (showResults) resultPanel.current?.focus();
+  }, [showResults]);
 
   const questions = [
     {
@@ -157,6 +161,8 @@ const Quiz = () => {
   useEffect(() => {
     if (finishedQuestions === questions.length) {
       finishQuiz();
+    } else if (finishedQuestions > 0) {
+      panelRefs.current[finishedQuestions]?.querySelector("h2")?.focus();
     }
   }, [finishedQuestions]);
 
@@ -204,6 +210,7 @@ const Quiz = () => {
 
   return (
     <div className="quiz-section">
+      <h1 className="visually-hidden">TruVitality product quiz</h1>
       <div className="quiz-heading">
         <Logo logo={imageLogo} />
         {
@@ -215,7 +222,7 @@ const Quiz = () => {
         {isLoading ? (
           <LoadingIndicator />
         ) : showResults ? (
-          <div className="result-panel">
+          <div className="result-panel" role="region" aria-label="Your quiz results" tabIndex={-1} ref={resultPanel}>
             <ResultsBlock 
               result={matchedProducts[currentMatchIndex]} 
               otherMatchClick={handleFindAnotherMatch}

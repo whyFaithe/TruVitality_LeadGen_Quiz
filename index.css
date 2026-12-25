@@ -210,7 +210,7 @@
   font-size: var(--fs-p);
   font-weight: 700;
   background-color: #d1d5db;
-  color: white;
+  color: #273247;
   border: none;
   border-radius: var(--btn-border-rad);
   cursor: pointer;
@@ -221,7 +221,8 @@
 }
 
  .quiz-continue-btn.active{
-     background-color: var(--primary-color);
+     background-color: #a74006;
+     color: white;
   }
   
 /*---- Results ----*/
@@ -344,9 +345,17 @@
     color: var(--primary-color);
     border: 2px solid var(--primary-color);
 }
-input[type="radio"] {
-  display: none;
+.quiz-option input[type="radio"], .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
+.quiz-option:has(input:focus-visible) { outline: 3px solid #192d42; outline-offset: 3px; }
+.quiz-option.selected::after { content: "✓"; color: #422712; font-weight: 700; }
+.quiz-continue-btn:disabled { cursor: default; }
 .loading-container {
   height: 100%;  
   width: 100%;
@@ -370,4 +379,14 @@ input[type="radio"] {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+
+:is(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #101526;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight !important; }
 }
