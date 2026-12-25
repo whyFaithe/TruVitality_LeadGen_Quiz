@@ -26,6 +26,7 @@ const QuizQuestion = ({ questionNum, numOfQuestions, question, options, onSelect
       <div className="quiz-options" role="radiogroup" aria-labelledby={`question-${questionNum}`}>
         {options.map((option, index) => (
           <motion.label
+              tabIndex={-1}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               key={index}

@@ -40,9 +40,10 @@
 
 /*---- Quiz ----*/
 .quiz-section {
-  min-width: 320px;
+  min-width: min(320px, 94vw);
   max-width: 500px;
-  height: 600px;
+  min-height: 600px;
+  height: auto;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -96,6 +97,8 @@
 
 .quiz-container {
    overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   display: flex;
@@ -266,7 +269,7 @@
 .results-subtitle{
     font-size: var(--fs-h1);
     font-weight: 800;
-    color: var(--primary-color);
+    color: #973907;
     margin:0;
     padding:0;
     line-height: 1;
@@ -337,13 +340,13 @@
     padding: 1rem 2rem;
 }
 .aff-btn{
-    background: var(--primary-color);
+    background: #a74006;
     color: white;
 }
 .new-match-btn{
     background: none;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+    color: #973907;
+    border: 2px solid currentColor;
 }
 .quiz-option input[type="radio"], .visually-hidden {
   position: absolute;

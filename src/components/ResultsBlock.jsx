@@ -12,9 +12,9 @@ const ResultsBlock = ({ result, otherMatchClick }) => {
   return (
     <div className="results-container">
       <div className="result-content">
-        <h3 className="results-title">Your perfect match is...</h3>
-        <h1 className="results-subtitle">{`The "${productName}"`}</h1>
-        <img className="result-img" src={imageLink} alt={productName} />
+        <p className="results-title">Your perfect match is...</p>
+        <h2 className="results-subtitle" aria-live="polite">{`The "${productName}"`}</h2>
+        <img className="result-img" src={imageLink} alt="" />
         <p className="result-lead_sentence">{leadSentence}</p>
         <p className="result-description">{description}</p>
         <ul className="result-list">
@@ -37,7 +37,7 @@ const ResultsBlock = ({ result, otherMatchClick }) => {
             whileTap={{ scale: 0.98 }}
             className="new-match-btn" 
             onClick={otherMatchClick}>
-            <i className="fas fa-random"></i>
+            <i aria-hidden="true" className="fas fa-random"></i>
             Find Another Match
         </motion.button>
       </div>
